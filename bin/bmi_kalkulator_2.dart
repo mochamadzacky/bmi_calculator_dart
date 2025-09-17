@@ -1,5 +1,54 @@
-import 'package:bmi_kalkulator_2/bmi_kalkulator_2.dart' as bmi_kalkulator_2;
 
-void main(List<String> arguments) {
-  print('Hello world: ${bmi_kalkulator_2.calculate()}!');
+// main.dart
+void main() {
+  List<Map<String, dynamic>> riwayat = [];
+
+  // Simulasi beberapa input
+  hitungBMI(175, 55, riwayat);
+  hitungBMI(165, 75, riwayat);
+  hitungBMI(180, 85, riwayat);
+
+  // Tampilkan riwayat menggunakan perulangan
+  tampilkanRiwayat(riwayat);
+}
+
+void hitungBMI(double tinggiCm, double beratKg, List<Map<String, dynamic>> riwayat) {
+  // Konversi tinggi dari cm ke m
+  double tinggiM = tinggiCm / 100;
+
+  // Hitung BMI
+  double bmi = beratKg / (tinggiM * tinggiM);
+
+  // Tentukan kategori menggunakan percabangan
+  String kategori;
+  if (bmi < 18.5) {
+    kategori = "Sangat Kurus";
+  } else if (bmi < 25) {
+    kategori = "Normal";
+  } else if (bmi < 30) {
+    kategori = "Gemuk Sekali";
+  } else {
+    kategori = "Obesitas";
+  }
+
+  // Simpan hasil ke riwayat
+  riwayat.add({
+    'tinggi': tinggiCm,
+    'berat': beratKg,
+    'bmi': bmi,
+    'kategori': kategori,
+  });
+}
+
+void tampilkanRiwayat(List<Map<String, dynamic>> riwayat) {
+  print("\n=== Riwayat Perhitungan BMI ===");
+  for (int i = 0; i < riwayat.length; i++) {
+    var data = riwayat[i];
+    print(
+      "${i + 1}. Tinggi: ${data['tinggi']} cm, "
+      "Berat: ${data['berat']} kg, "
+      "BMI: ${data['bmi'].toStringAsFixed(2)} "
+      "(${data['kategori']})"
+);
+}
 }
